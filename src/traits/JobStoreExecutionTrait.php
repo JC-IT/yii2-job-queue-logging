@@ -9,7 +9,7 @@ use JCIT\jobqueue\models\activeRecord\JobExecution;
 
 trait JobStoreExecutionTrait
 {
-    /** @var class-string */
+    /** @var class-string<JobExecution> */
     protected string $jobExecutionClass = JobExecution::class;
 
     public function __construct(
@@ -23,7 +23,7 @@ trait JobStoreExecutionTrait
             return $this->jobExecutionClass::findOne(['id' => $this->jobExecutionId]);
         } else {
             $jobFactory = \Yii::createObject(JobFactoryInterface::class);
-            $jobExecution = new JobExecution([
+            $jobExecution = new $this->jobExecutionClass([
                 'status' => JobExecution::STATUS_CREATED,
                 'jobData' => $jobFactory->saveToArray($this),
             ]);

@@ -12,6 +12,9 @@ use yii\log\Logger;
 
 class JobHandlerLogger implements JobHandlerLoggerInterface
 {
+    /** @var class-string<LogJobExecution> */
+    public string $logJobExecutionClass = LogJobExecution::class;
+
     public function begin(JobInterface $job): void
     {
         if ($job instanceof JobStoreExecutionInterface) {
@@ -50,7 +53,7 @@ class JobHandlerLogger implements JobHandlerLoggerInterface
         if ($job instanceof JobStoreExecutionInterface) {
             $jobExecution = $job->getJobExecution();
 
-            $logJobExecution = new LogJobExecution([
+            $logJobExecution = new $this->logJobExecutionClass([
                 'jobExecutionId' => $jobExecution->id,
                 'message' => $message,
                 'type' => (string) $level,

@@ -8,6 +8,7 @@ use yii\behaviors\BlameableBehavior;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\Expression;
 use yii\validators\ExistValidator;
 use yii\validators\InlineValidator;
 use yii\validators\RangeValidator;
@@ -41,10 +42,14 @@ class JobExecution extends ActiveRecord
         return [
             BlameableBehavior::class => [
                 'class' => BlameableBehavior::class,
+                'createdByAttribute' => 'createdBy',
                 'updatedByAttribute' => false,
             ],
             TimestampBehavior::class => [
                 'class' => TimestampBehavior::class,
+                'createdAtAttribute' => 'createdAt',
+                'updatedAtAttribute' => 'updatedAt',
+                'value' => new Expression('NOW()'),
             ],
         ];
     }
