@@ -16,8 +16,9 @@ to the `require` section of your `composer.json` file.
 
 ## Configuration
 
-- Implement `\JCIT\jobqueue\interfaces\JobHandlerLoggerInterface::class` and register it in your DI
-- Either add it to you JobHandler or extend `\JCIT\jobqueue\jobHandlers\LoggingHandler::class`
+- Register `\JCIT\jobqueue\interfaces\JobHandlerLoggerInterface::class` in your DI, with `\JCIT\jobqueue\components\JobHandlerLogger::class` or your own implementation
+- Add `\JCIT\jobqueue\migrations` to your migration namespaces, or extend the migrations of this package and of `jc-it/yii2-job-queue-recurring`, and run them
+- Either use `\JCIT\jobqueue\traits\LoggingHandlerTrait::class` in your JobHandler or extend `\JCIT\jobqueue\jobHandlers\LoggingHandler::class`, and implement `handleInternal`
 - `\JCIT\jobqueue\events\JobQueueEvent` is triggered on `->put` and `->handle` to enable even more precise logging
 
 ## Credits

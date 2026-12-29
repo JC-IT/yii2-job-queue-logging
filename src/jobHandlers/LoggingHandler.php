@@ -5,8 +5,7 @@ namespace JCIT\jobqueue\jobHandlers;
 
 use JCIT\jobqueue\interfaces\JobHandlerInterface;
 use JCIT\jobqueue\interfaces\JobHandlerLoggerInterface;
-use JCIT\jobqueue\interfaces\JobInterface;
-use yii\log\Logger;
+use JCIT\jobqueue\traits\LoggingHandlerTrait;
 
 /**
  * Example of how logging can be added to the handler
@@ -16,28 +15,11 @@ use yii\log\Logger;
  */
 abstract class LoggingHandler implements JobHandlerInterface
 {
+    use LoggingHandlerTrait;
+
     public function __construct(
-        private JobHandlerLoggerInterface $jobHandlerLogger
+        JobHandlerLoggerInterface $jobHandlerLogger
     ) {
+        $this->jobHandlerLogger = $jobHandlerLogger;
     }
-
-    public function handle(JobInterface $job): void
-    {
-        try {
-            $this->jobHandlerLogger->begin($job);
-            $this->handleInternal($job);
-        } catch (\Throwable $t) {
-            $this->jobHandlerLogger->log($job, $t->getMessage(), Logger::LEVEL_ERROR);
-            throw $t;
-        } finally {
-            $this->jobHandlerLogger->completed($job);
-        }
-    }
-
-    protected function getJobHandlerLogger(): JobHandlerLoggerInterface
-    {
-        return $this->jobHandlerLogger;
-    }
-
-    abstract protected function handleInternal(JobInterface $job): void;
 }
