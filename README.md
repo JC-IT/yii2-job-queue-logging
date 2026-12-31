@@ -1,5 +1,11 @@
 # Logging extension for Job Queue for Yii2 based on Beanstalkd
 
+[![Build status](https://github.com/JC-IT/yii2-job-queue-logging/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/JC-IT/yii2-job-queue-logging/actions/workflows/ci.yaml?query=branch%3Amaster)
+[![Code coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FJC-IT%2Fyii2-job-queue-logging%2Fbadges%2Fcoverage.json)](https://github.com/JC-IT/yii2-job-queue-logging/actions/workflows/ci.yaml?query=branch%3Amaster)
+[![Latest version](https://img.shields.io/packagist/v/jc-it/yii2-job-queue-logging)](https://packagist.org/packages/jc-it/yii2-job-queue-logging)
+[![PHP version](https://img.shields.io/packagist/dependency-v/jc-it/yii2-job-queue-logging/php)](https://packagist.org/packages/jc-it/yii2-job-queue-logging)
+[![License](https://img.shields.io/packagist/l/jc-it/yii2-job-queue-logging)](LICENSE)
+
 This extension provides a package extends the job queue implementation with logging.
 
 ```bash
